@@ -1,0 +1,4 @@
+history.json
+chatbot.log
+__pycache__/
+*.pyc
