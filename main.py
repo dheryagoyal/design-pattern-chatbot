@@ -1,3 +1,4 @@
+
 from chatbot import Chatbot
 from strategy import FormalStrategy, InformalStrategy
 
@@ -24,19 +25,9 @@ while True:
     user_input = input("You: ")
     command = user_input.lower().strip()
 
-    if command == "bye":
-        print("Bot:", bot.strategy.respond("bye"))
-        break
-
-    if command == "switch to formal":
-        bot.set_strategy(FormalStrategy())
-        print("Bot: Switched to formal personality.")
-        continue
-
-    if command == "switch to informal":
-        bot.set_strategy(InformalStrategy())
-        print("Bot: Switched to informal personality.")
-        continue
-
     response = bot.get_response(user_input)
+
     print("Bot:", response)
+
+    if command == "bye":
+        break
