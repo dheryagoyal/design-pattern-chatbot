@@ -384,3 +384,172 @@ This project demonstrates how multiple design patterns can be combined to build 
 The **Singleton Pattern** provides centralized shared resources, the **Factory Method Pattern** manages the creation of response handlers, and the **Strategy Pattern** allows the chatbot's personality to be changed dynamically.
 
 Although the chatbot itself is intentionally simple, the architecture demonstrates how design patterns can improve code organization, maintainability, flexibility, and scalability in larger software applications.
+
+---
+
+# Tone, Brand Voice and Formatting Skills
+
+This project includes two implementations of a reusable
+chatbot tone and formatting skill.
+
+## 1. Claude Agent Skill
+
+The Claude implementation defines reusable behavioural
+instructions for response generation, review and formatting.
+
+Location:
+
+    .claude/skills/chatbot-tone-formatting/
+
+Components:
+
+- SKILL.md
+- references/examples.md
+
+The skill can be packaged and uploaded to a compatible
+Claude environment or used with Claude Code.
+
+Explicit invocation:
+
+    /chatbot-tone-formatting
+
+The Claude skill is independent of the Python chatbot
+runtime.
+
+## 2. Rule-Based Skill
+
+The rule-based implementation executes directly inside
+the Python chatbot.
+
+It uses configuration-driven validation and supported
+automatic corrections.
+
+Components:
+
+    skill_engine.py
+    skills/chatbot-tone-formatting/rules.json
+    skills/chatbot-tone-formatting/RULE_BASED_SKILL.md
+
+Supported features:
+
+- Formal and informal personality rules.
+- Maximum 40 words for ordinary responses.
+- Maximum two sentences for ordinary responses.
+- Contraction detection and supported correction.
+- Unicode-aware emoji detection.
+- Slang detection and supported correction.
+- Structured response exceptions.
+- Conversation history preservation.
+- Configurable formatting.
+- Violation logging.
+- Validation before and after correction.
+
+Unresolved violations are reported rather than silently
+removing meaningful content.
+
+## 3. Installation
+
+Install the required Python dependencies:
+
+    py -m pip install -r requirements.txt
+
+Run the chatbot:
+
+    py main.py
+
+On systems without the Windows Python launcher,
+use python or python3 instead of py.
+
+## 4. Supported Commands
+
+- hello
+- hi
+- how are you
+- what is your name
+- help
+- bye
+- switch to formal
+- switch to informal
+- history
+- what did i say last
+
+Two consecutive unsupported inputs display the
+available options menu.
+
+Conversation history persists between executions.
+
+## 5. Rule-Based Skill Architecture
+
+    User Input
+        |
+        v
+    Strategy / Factory
+        |
+        v
+    Generated Response
+        |
+        v
+    Tone Formatting Skill <--- rules.json
+        |
+        v
+    Validation and Correction
+        |
+        v
+    Logging and Persistent Memory
+        |
+        v
+    Final Response
+
+The existing design patterns remain responsible for
+their original functionality.
+
+## 6. Automated Testing
+
+Run the complete test suite:
+
+    py -m unittest discover -s tests -v
+
+Test files:
+
+    tests/test_tone_skill.py
+    tests/test_chatbot_integration.py
+
+The tests cover measurable formatting constraints,
+boundary conditions, supported corrections, personality
+switching, history preservation, invalid-input handling
+and compatibility with existing response templates.
+
+## 7. Documentation
+
+- [Skill Research](docs/SKILL_RESEARCH.md)
+- [Implementation Plan](docs/IMPLEMENTATION_PLAN.md)
+- [Skill Specification](docs/SKILL_SPECIFICATION.md)
+- [Test Plan](docs/TEST_PLAN.md)
+- [Claude Test Results](docs/TEST_RESULTS.md)
+- [Implementation Comparison](docs/COMPARISON.md)
+- [Claude Skill](.claude/skills/chatbot-tone-formatting/SKILL.md)
+- [Rule-Based Skill](skills/chatbot-tone-formatting/RULE_BASED_SKILL.md)
+
+## 8. Limitations
+
+The Claude implementation is model-dependent and may
+produce different outputs across executions.
+
+The rule-based implementation cannot fully understand
+subjective tone or semantic meaning.
+
+Sentence counting and dictionary-based language
+detection have known limitations.
+
+The rule-based skill does not require Claude,
+an AI subscription or an external API.
+
+## 9. Future Improvements
+
+- Multiple reusable skills.
+- Configurable skill execution pipelines.
+- Improved sentence detection.
+- Expanded contraction and slang dictionaries.
+- Additional personalities.
+- Multilingual support.
+- Hybrid AI generation and deterministic validation.

@@ -1,0 +1,124 @@
+
+{
+    "skill_name": "chatbot-tone-formatting",
+    "version": "1.0.0",
+    "enabled": true,
+    "description": "Enforces consistent chatbot tone, personality, response length and structured formatting.",
+
+    "global_rules": {
+        "max_words": 40,
+        "max_sentences": 2,
+        "allow_empty_response": false,
+        "preserve_meaning": true,
+        "preserve_stored_messages": true
+    },
+
+    "personalities": {
+        "formal": {
+            "description": "Professional, polite, respectful and clear.",
+            "allow_contractions": false,
+            "max_emojis": 0,
+            "allow_slang": false
+        },
+
+        "informal": {
+            "description": "Friendly, conversational, approachable and respectful.",
+            "allow_contractions": true,
+            "max_emojis": 1,
+            "allow_slang": true
+        }
+    },
+
+    "brand_voice": {
+        "respectful": true,
+        "helpful": true,
+        "clear": true,
+        "avoid_offensive_language": true,
+        "avoid_unsupported_claims": true,
+        "avoid_excessive_slang": true
+    },
+
+    "structured_responses": {
+        "exempt_categories": [
+            "help",
+            "options",
+            "history",
+            "last_message"
+        ],
+
+        "history": {
+            "heading": "Previous conversations:",
+            "user_label": "You:",
+            "bot_label": "Bot:",
+            "empty_message": "No previous conversations found.",
+            "separator": "\n\n"
+        },
+
+        "last_message": {
+            "prefix": "You last said:",
+            "empty_message": "No previous messages found."
+        },
+
+        "options": {
+            "heading": "Available options:",
+            "bullet": "- "
+        }
+    },
+
+    "exceptions": {
+        "legacy_fallback": "Sorry, I don't understand that yet."
+    },
+
+    "contraction_replacements": {
+        "I'm": "I am",
+        "you're": "you are",
+        "we're": "we are",
+        "they're": "they are",
+        "it's": "it is",
+        "that's": "that is",
+        "what's": "what is",
+        "don't": "do not",
+        "doesn't": "does not",
+        "didn't": "did not",
+        "can't": "cannot",
+        "couldn't": "could not",
+        "won't": "will not",
+        "wouldn't": "would not",
+        "shouldn't": "should not",
+        "isn't": "is not",
+        "aren't": "are not",
+        "wasn't": "was not",
+        "weren't": "were not",
+        "I've": "I have",
+        "you've": "you have",
+        "we've": "we have",
+        "they've": "they have",
+        "I'll": "I will",
+        "you'll": "you will",
+        "we'll": "we will",
+        "they'll": "they will"
+    },
+
+    "slang_replacements": {
+        "hey": "hello",
+        "yo": "hello",
+        "bro": "friend",
+        "sup": "hello",
+        "gonna": "going to",
+        "wanna": "want to",
+        "gotta": "have to",
+        "yeah": "yes",
+        "nope": "no",
+        "yep": "yes",
+        "thx": "thank you"
+    },
+
+    "validation": {
+        "check_word_count": true,
+        "check_sentence_count": true,
+        "check_contractions": true,
+        "check_emojis": true,
+        "check_slang": true,
+        "log_violations": true
+    }
+}
