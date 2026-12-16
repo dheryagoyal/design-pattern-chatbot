@@ -53,22 +53,26 @@ class ToneFormattingSkill:
     @staticmethod
     def count_words(response):
         return len(response.split())
-
     @staticmethod
-    def count_sentences(response):
-        if not response.strip():
+    def count_sentences(text):
+
+        clean_text = emoji.replace_emoji(
+            text,
+            replace=" "
+        ).strip()
+
+        if not clean_text:
             return 0
 
         sentences = re.split(
-            r"[.!?]+(?=\s|$)",
-            response.strip()
+            r"[.!?]+",
+            clean_text
         )
 
         return sum(
-            bool(part.strip())
-            for part in sentences
+            1 for sentence in sentences
+            if sentence.strip()
         )
-
     @staticmethod
     def count_emojis(response):
         return emoji.emoji_count(response)

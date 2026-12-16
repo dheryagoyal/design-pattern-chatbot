@@ -1,0 +1,152 @@
+
+{
+    "positive_emojis": {
+        "😊": "happiness",
+        "😀": "happiness",
+        "😃": "happiness",
+        "😄": "happiness",
+        "😁": "happiness",
+        "🥰": "affection",
+        "😍": "affection",
+        "❤️": "affection",
+        "❤": "affection",
+        "💕": "affection",
+        "🎉": "celebration",
+        "🥳": "celebration",
+        "👏": "appreciation",
+        "👍": "approval",
+        "😂": "amusement",
+        "🤣": "amusement",
+        "😎": "confidence",
+        "🤩": "excitement",
+        "😁": "happiness"
+    },
+    "negative_emojis": {
+        "😢": "sadness",
+        "😞": "disappointment",
+        "😔": "sadness",
+        "😡": "anger",
+        "😠": "anger",
+        "🤬": "anger",
+        "💔": "heartbreak",
+        "😩": "frustration",
+        "😫": "exhaustion",
+        "😰": "anxiety",
+        "😨": "fear",
+        "😱": "fear",
+        "😤": "frustration",
+        "😒": "annoyance",
+        "😟": "worry"
+    },
+    "ambiguous_emojis": {
+        "😭": [
+            "sadness",
+            "happiness",
+            "relief",
+            "amusement"
+        ],
+        "💀": [
+            "amusement",
+            "shock",
+            "distress"
+        ],
+        "🙃": [
+            "sarcasm",
+            "frustration",
+            "playfulness"
+        ],
+        "🙂": [
+            "happiness",
+            "politeness",
+            "discomfort"
+        ],
+        "🙏": [
+            "gratitude",
+            "hope",
+            "request"
+        ],
+        "🔥": [
+            "excitement",
+            "approval",
+            "literal_fire"
+        ],
+        "😅": [
+            "amusement",
+            "nervousness",
+            "relief"
+        ],
+        "🥲": [
+            "sadness",
+            "relief",
+            "mixed_emotion"
+        ],
+        "🤡": [
+            "mockery",
+            "amusement",
+            "embarrassment"
+        ]
+    },
+    "context_keywords": {
+        "achievement": [
+            "passed my exams",
+            "passed my exam",
+            "passed the exam",
+            "got selected",
+            "got the job",
+            "got promoted",
+            "won the competition",
+            "finally succeeded",
+            "got accepted",
+            "achieved my goal"
+        ],
+        "sadness": [
+            "failed",
+            "heartbroken",
+            "depressed",
+            "sad",
+            "lonely",
+            "unhappy",
+            "disappointed"
+        ],
+        "amusement": [
+            "hilarious",
+            "funny",
+            "joke",
+            "laughing",
+            "lmao",
+            "rofl"
+        ],
+        "anger": [
+            "angry",
+            "furious",
+            "enraged",
+            "pissed off",
+            "outraged"
+        ],
+        "gratitude": [
+            "thank you",
+            "thanks",
+            "grateful",
+            "appreciate"
+        ],
+        "sarcasm": [
+            "great, another",
+            "just what i needed",
+            "yeah right",
+            "oh wonderful",
+            "as if",
+            "what could possibly go wrong"
+        ],
+        "serious": [
+            "passed away",
+            "died",
+            "death",
+            "funeral",
+            "hospitalized",
+            "serious injury",
+            "suicide",
+            "self harm",
+            "self-harm"
+        ]
+    }
+}

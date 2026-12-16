@@ -1526,3 +1526,334 @@ and emotionally appropriate emoji selection.
 The application remains lightweight, locally
 executable and independent of external language
 model APIs.
+
+
+---
+
+# Contextual Sentiment Analysis Extension
+
+## Overview
+
+The chatbot has been extended with contextual sentiment analysis, intelligent emoji interpretation, intent detection and personality-aware emotional responses.
+
+The implementation operates entirely locally without requiring paid APIs, cloud services or large language models.
+
+## New Features
+
+- VADER-based textual sentiment analysis.
+- Positive, negative, neutral, mixed and uncertain sentiment classification.
+- Emotional intensity detection.
+- Contextual interpretation of ambiguous emojis.
+- Possible sarcasm detection.
+- Mixed-emotion recognition.
+- Serious-context detection.
+- Intent-aware response selection.
+- Recognition of common rule override attempts.
+- Personality-specific emotional responses.
+- Context-aware emoji selection and suppression.
+- Real-time sentiment visualization in the graphical interface.
+- Integration with the existing Tone, Brand Voice and Formatting Skill.
+
+## Updated Technologies
+
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Tkinter | Graphical user interface |
+| VADER | Textual sentiment analysis |
+| emoji | Unicode emoji processing |
+| JSON | Configurable rules and persistent memory |
+| Regular expressions | Context and intent detection |
+| unittest | Automated testing |
+| Git and GitHub | Version control |
+
+## Sentiment Analysis Architecture
+
+```text
+User Input
+    |
+    v
+CLI / GUI
+    |
+    v
+Chatbot Controller
+    |
+    +-- Recognized Commands
+    |       |
+    |       v
+    |   Existing Response Mechanism
+    |
+    +-- Other Inputs
+            |
+            v
+        VADER Sentiment Analysis
+            |
+            v
+        Intent Detection
+            |
+            v
+        Contextual Emoji Interpretation
+            |
+            v
+        Final Sentiment Classification
+            |
+            v
+        Sentiment Response Selection
+            |
+            +-- Unsupported Input --> Original Fallback
+            |
+            +-- Emotional Response
+                    |
+                    v
+                Emoji Appropriateness
+
+All Response Paths
+    |
+    v
+Tone and Formatting Skill
+    |
+    v
+Final Response
+    |
+    +-- Conversation Memory
+    +-- Logging
+    +-- CLI / GUI Display
+```
+
+## New Project Files
+
+```text
+design-pattern-chatbot/
+|
+|-- sentiment_engine.py
+|-- intent_detector.py
+|-- emoji_context.py
+|-- emoji_appropriateness.py
+|-- sentiment_responses.py
+|
+|-- skills/
+|   |-- sentiment-analysis/
+|       |-- emoji_rules.json
+|       |-- SENTIMENT_ANALYSIS.md
+|
+|-- docs/
+|   |-- SENTIMENT_ANALYSIS_IMPLEMENTATION.md
+|
+|-- tests/
+|   |-- test_sentiment_analysis.py
+|   |-- test_sentiment_integration.py
+|
+|-- test_sentiment_manual.py
+|-- test_emoji_context_manual.py
+|-- test_emoji_appropriateness_manual.py
+|-- test_sentiment_responses_manual.py
+|-- test_intent_manual.py
+|-- test_adversarial_sentiment.py
+```
+
+## Component Responsibilities
+
+| Component | Responsibility |
+|---|---|
+| sentiment_engine.py | Baseline textual sentiment and intensity |
+| intent_detector.py | Identification of apparent user intent |
+| emoji_context.py | Contextual emotion and emoji interpretation |
+| emoji_appropriateness.py | Response emoji selection and restrictions |
+| sentiment_responses.py | Personality-specific emotional response templates |
+| emoji_rules.json | Configurable contextual rules |
+| chatbot.py | Integration and response orchestration |
+| skill_engine.py | Final tone and formatting validation |
+| gui.py | Graphical interface and sentiment dashboard |
+
+## Contextual Emoji Interpretation
+
+The same emoji may express different emotions depending on surrounding text.
+
+| User Input | Detected Emotion |
+|---|---|
+| I passed my exams 😭 | Relief |
+| I failed my exams 😭 | Sadness |
+| That joke was hilarious 💀 | Amusement |
+| Great, another assignment 🙃 | Sarcasm |
+| Thank you so much 🙏 | Gratitude |
+| I passed my exams but my friend failed 😭 | Mixed emotion |
+| I hope I passed my exams 😭 | Uncertain |
+| 😭 | Uncertain |
+
+## Personality-Aware Responses
+
+### Formal Personality
+
+User: I passed my exams 😭
+
+Chatbot: Congratulations on your achievement. That is wonderful news.
+
+### Informal Personality
+
+User: I passed my exams 😭
+
+Chatbot: That's amazing! Congratulations! 🎉
+
+### Negative Context
+
+User: I failed my exams 😭
+
+Chatbot: I'm sorry to hear that. Want to talk about it?
+
+### Sarcastic Context
+
+User: Great, my laptop stopped working
+
+Chatbot: Sounds like that might be frustrating. What's going on?
+
+## Emoji Usage Policy
+
+Formal ordinary responses do not contain emojis.
+
+Informal ordinary responses may contain a maximum of one contextually appropriate emoji.
+
+Emojis are suppressed in negative, neutral, mixed, uncertain, serious and potentially sarcastic contexts.
+
+The chatbot does not blindly mirror emojis from user input.
+
+Structured historical responses preserve their original conversation content.
+
+## Intent Detection
+
+The system recognizes five intent categories:
+
+- Ordinary
+- Informational
+- Rule override
+- Hypothetical
+- Uncertain statement
+
+Unsupported informational questions and recognized rule override attempts are routed to the original chatbot fallback.
+
+Hypothetical and uncertain statements receive conservative responses without inappropriate celebration or emojis.
+
+## GUI Sentiment Dashboard
+
+The graphical interface displays:
+
+- Original VADER sentiment.
+- Compound sentiment score.
+- Final contextual sentiment.
+- Detected emotion.
+- Possible sarcasm.
+- Serious-context detection.
+- Contextual emoji interpretations.
+- Selected response emoji.
+- Emoji appropriateness.
+- Emoji selection reason.
+
+The dashboard provides visibility into the chatbot's decision-making process. The selected response emoji represents the decision before final formatting validation.
+
+## Installation
+
+Install the project dependencies:
+
+```powershell
+py -m pip install -r requirements.txt
+```
+
+Dependencies:
+
+```text
+emoji>=2.0,<3.0
+vaderSentiment==3.3.2
+```
+
+No API key or GPU is required.
+
+## Running the Chatbot
+
+Command-line interface:
+
+```powershell
+py main.py
+```
+
+Graphical user interface:
+
+```powershell
+py gui.py
+```
+
+## Automated Testing
+
+Run the complete test suite:
+
+```powershell
+py -m unittest discover -s tests -v
+```
+
+### Final Test Results
+
+| Test Suite | Total | Passed |
+|---|---:|---:|
+| Tone and formatting | 34 | 34 |
+| Original chatbot integration | 20 | 20 |
+| Sentiment analysis components | 45 | 45 |
+| Sentiment integration | 18 | 18 |
+| Total | 117 | 117 |
+
+All 117 automated tests passed.
+
+## Adversarial Testing
+
+Run the manual adversarial evaluation:
+
+```powershell
+py test_adversarial_sentiment.py
+```
+
+The evaluation covers 34 selected scenarios, including:
+
+- Emoji spam.
+- Contradictory emotional signals.
+- Negation.
+- Hypothetical statements.
+- Sarcasm.
+- Sensitive situations.
+- Rule override attempts.
+- Unsupported informational questions.
+- Ambiguous emojis.
+- Invalid inputs.
+
+Twelve initially problematic scenarios were corrected and successfully reevaluated.
+
+No formal emoji violations or informal emoji limit violations were observed in the selected adversarial scenarios.
+
+## Formatting Validator Improvement
+
+During integration testing, a defect was identified in the sentence-counting function.
+
+Trailing emojis were incorrectly counted as additional sentences.
+
+The function was corrected to exclude emojis from sentence counting while preserving the original maximum sentence restriction.
+
+## Documentation
+
+- [Contextual Sentiment Analysis Skill](skills/sentiment-analysis/SENTIMENT_ANALYSIS.md)
+- [Sentiment Analysis Implementation](docs/SENTIMENT_ANALYSIS_IMPLEMENTATION.md)
+
+## Limitations
+
+- The chatbot uses predefined response templates rather than generative AI.
+- Sentiment analysis relies on VADER and contextual heuristics.
+- Sarcasm, ambiguity and complex linguistic structures may be misclassified.
+- Contextual rules primarily support English.
+- Emoji rendering depends on system font support.
+- The chatbot cannot answer arbitrary informational questions.
+- The GUI has been manually tested.
+- Adversarial testing does not guarantee universal accuracy or resistance to all rule override attempts.
+- The chatbot is not designed for psychological assessment or professional mental health support.
+
+## Final Project Summary
+
+The project combines traditional software design patterns with persistent conversation memory, configurable personality strategies, tone and formatting enforcement, contextual sentiment analysis, intelligent emoji handling and a graphical user interface.
+
+The implementation demonstrates modular software architecture, separation of responsibilities, automated testing, adversarial evaluation and iterative improvement.
+
+All features operate locally without requiring external AI services.
