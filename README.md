@@ -1,555 +1,1528 @@
-# Simple Conversational Chatbot using Design Patterns
 
-## Overview
+# Design Pattern Chatbot
 
-This project is a simple rule-based conversational chatbot developed in Python to demonstrate the practical use of multiple **Object-Oriented Design Patterns**.
+A Python-based conversational chatbot that demonstrates
+the practical implementation of software design patterns,
+persistent conversation memory, personality switching,
+tone consistency, response formatting, skill-based
+validation and graphical user interaction.
 
-The chatbot can respond to basic user inputs, maintain different conversational personalities, and record interactions using a logger.
-
-The project demonstrates the following design patterns:
-
-* **Singleton Design Pattern** – used for shared components such as the Logger and Configuration Manager.
-* **Factory Method Pattern** – used to create appropriate response handlers based on user input.
-* **Strategy Design Pattern** – used to dynamically change the chatbot's personality, such as Formal or Informal.
-* **Logger** – used to record user interactions and chatbot responses.
-
-The main purpose of this project is to understand how design patterns can be applied to organize a small software application in a clean, modular, and maintainable way.
+The project focuses on modularity, maintainability,
+extensibility and consistent chatbot behaviour.
 
 ---
 
-## Objectives
+## 1. Project Overview
 
-The main objectives of this project are to:
+The Design Pattern Chatbot is a lightweight,
+rule-based conversational application built using Python.
 
-* Build a basic conversational chatbot using Python.
-* Understand and implement the **Singleton Design Pattern**.
-* Understand and implement the **Factory Method Pattern**.
-* Understand and implement the **Strategy Design Pattern**.
-* Apply Object-Oriented Programming principles in a practical project.
-* Maintain conversation logs using a centralized Logger.
-* Allow the chatbot's personality to be changed dynamically.
-* Create a modular structure that can be extended in the future.
+It combines traditional software design patterns with
+a skill-based response validation system to provide
+consistent and personality-aware conversations.
 
----
+The chatbot supports both a command-line interface
+and a graphical desktop interface.
 
-## Features
-
-The chatbot provides the following features:
-
-### 1. Basic Conversation
-
-The chatbot can respond to common inputs such as:
-
-* Hello
-* Hi
-* How are you?
-* What is your name?
-* Help
-* Goodbye
-
-For inputs that are not recognized, the chatbot provides a default response.
-
-### 2. Multiple Personalities
-
-The user can choose the chatbot's conversational personality.
-
-Currently supported personalities are:
-
-* **Formal**
-* **Informal**
-
-For example:
-
-**Formal:**
-
-```text
-User: Hello
-
-Bot: Good day. How may I assist you?
-```
-
-**Informal:**
-
-```text
-User: Hello
-
-Bot: Hey! What's up? How can I help?
-```
-
-The personality can also be changed during the conversation.
+The project currently operates locally without requiring
+an external API key or a large language model.
 
 ---
 
-## Design Patterns Used
+## 2. Key Features
 
-### Singleton Design Pattern
+### Core Chatbot
 
-The **Singleton Pattern** ensures that only one instance of a particular class exists throughout the application.
+- Rule-based conversational response generation.
+- Formal and informal chatbot personalities.
+- Dynamic personality switching during conversations.
+- Modular and extensible architecture.
+- Centralized response management.
+- Graceful handling of unsupported inputs.
+- Command-line and graphical interfaces.
 
-In this project, Singleton is used for shared components such as:
+### Conversation Memory
 
-* Logger
-* Configuration Manager
+- Persistent conversation history.
+- Automatic storage of user messages and bot responses.
+- Conversation history stored locally in JSON format.
+- Retrieval of previous conversations.
+- Retrieval of the most recent user message.
+- Conversation memory retained across application restarts.
 
-This ensures that different parts of the chatbot access the same shared instance.
+### Gibberish and Invalid Input Detection
 
-#### Benefits
+- Detection of unsupported or unrecognized inputs.
+- Appropriate fallback responses.
+- Tracking of consecutive invalid inputs.
+- Automatic display of available commands after two
+  consecutive invalid inputs.
+- Resetting the invalid-input counter after recognized
+  interactions.
 
-* Prevents unnecessary object creation.
-* Maintains consistent shared state.
-* Provides a single access point to shared resources.
-* Makes resource management easier.
+### Tone, Brand Voice and Formatting
 
----
+- Personality-aware response validation.
+- Consistent formal and informal communication styles.
+- Response length control.
+- Sentence count validation.
+- Slang detection.
+- Contraction detection.
+- Emoji detection and validation.
+- Automatic correction of supported formatting violations.
+- Logging of detected violations and corrections.
+- Structured formatting for help menus and history.
+- Preservation of the original response meaning wherever
+  possible.
 
-### Factory Method Pattern
+### Skill-Based Architecture
 
-The **Factory Method Pattern** is used to create the appropriate response handler based on the user's input.
+- Native Claude Skill implementation.
+- Independent Python rule-based Skill implementation.
+- Configurable validation rules.
+- Reusable skill specifications.
+- Automated response validation.
+- Documentation and comparative analysis of both approaches.
 
-Instead of the main chatbot containing a large number of conditional statements for creating different response objects, the Factory handles the creation process.
+### Graphical User Interface
 
-For example:
+- Lightweight Tkinter desktop application.
+- Dark-themed graphical interface.
+- Scrollable conversation area.
+- Colour-coded user and chatbot messages.
+- Formal and informal personality selector.
+- Dynamic personality synchronization.
+- Message input field.
+- Send button.
+- Enter key support.
+- History button.
+- Help button.
+- Clear Screen button.
+- Exit button.
+- Automatic scrolling.
+- Basic exception handling.
+- Integration with existing chatbot functionality.
 
-```text
-User Input
-    |
-    v
-Response Factory
-    |
-    +---- Greeting Response
-    |
-    +---- Question Response
-    |
-    +---- Goodbye Response
-    |
-    +---- Default Response
-```
+### Logging and Testing
 
-This makes the chatbot easier to extend with new response types.
-
----
-
-### Strategy Design Pattern
-
-The **Strategy Pattern** is used to allow the chatbot to change its conversational behavior dynamically.
-
-Different personality strategies are implemented separately.
-
-Currently:
-
-```text
-Personality
-    |
-    +---- Formal Strategy
-    |
-    +---- Informal Strategy
-```
-
-The chatbot can switch between these strategies at runtime without changing its core logic.
-
-This keeps different conversation styles separated and makes it easier to add new personalities in the future.
-
-Possible future personalities could include:
-
-* Professional
-* Friendly
-* Humorous
-* Concise
-
----
-
-## Logger
-
-The chatbot includes a Logger that records user interactions and chatbot responses.
-
-Example:
-
-```text
-[2026-10-04 09:10:02] User: Hello
-[2026-10-04 09:10:02] Bot: Good day. How may I assist you?
-
-[2026-10-04 09:10:10] User: How are you?
-[2026-10-04 09:10:10] Bot: I am doing well, thank you for asking.
-```
-
-The Logger uses the **Singleton Pattern**, ensuring that the application maintains one centralized logging instance.
+- Centralized application logging.
+- User interaction logging.
+- Chatbot response logging.
+- Skill violation logging.
+- Skill correction logging.
+- Automated unit testing.
+- Automated integration testing.
+- Manual graphical interface testing.
 
 ---
 
-## How the Chatbot Works
+## 3. Software Design Patterns
 
-The general flow of the application is:
+The project implements three major software design patterns.
 
-```text
-                 User
-                  |
-                  v
-             User Input
-                  |
-                  v
-               Chatbot
-                  |
-          +-------+-------+
-          |               |
-          v               v
-       Factory         Strategy
-          |               |
-          v               v
-   Response Handler   Personality
-          |               |
-          +-------+-------+
-                  |
-                  v
-              Response
-                  |
-                  v
-                Logger
-              (Singleton)
-```
+### 3.1 Singleton Pattern
 
-### Example Interaction
+The Singleton Pattern ensures that only one instance
+of a class is maintained where shared state is required.
 
-```text
-Bot: Welcome to the chatbot!
-Bot: Choose a personality:
-     1. Formal
-     2. Informal
+Implemented in:
 
-User: 2
+- singleton.py
+- logger.py
+- memory.py
 
-Bot: Informal personality selected.
+Applications:
 
-User: Hello
+- Centralized logging.
+- Shared conversation memory.
+- Consistent access to application state.
+- Prevention of unnecessary duplicate instances.
 
-Bot: Hey! What's up? How can I help?
+Benefits:
 
-User: What is your name?
+- Improved resource management.
+- Consistent application state.
+- Centralized access to shared functionality.
 
-Bot: I'm your chatbot. Nice to meet you!
+### 3.2 Factory Method Pattern
 
-User: Bye
+The Factory Method Pattern separates object creation
+from the main chatbot logic.
 
-Bot: See you later!
-```
+Implemented in:
 
----
+- factory.py
 
-## Project Structure
+Applications:
 
-```text
-conversation-chatbot/
-│
-├── main.py
-├── chatbot.py
-│
-├── singleton.py
-├── logger.py
-├── config.py
-│
-├── factory.py
-├── responses.py
-│
-├── strategy.py
-├── personalities.py
-│
-├── requirements.txt
-├── README.md
-└── .gitignore
-```
+- Creation of response handlers.
+- Management of fallback response handling.
+- Separation of object creation and application logic.
 
-### File Descriptions
+Benefits:
 
-| File               | Purpose                                      |
-| ------------------ | -------------------------------------------- |
-| `main.py`          | Starts and runs the chatbot                  |
-| `chatbot.py`       | Contains the main chatbot logic              |
-| `singleton.py`     | Provides Singleton functionality             |
-| `logger.py`        | Records chatbot interactions                 |
-| `config.py`        | Stores application configuration             |
-| `factory.py`       | Creates appropriate response handlers        |
-| `responses.py`     | Contains different response handlers         |
-| `strategy.py`      | Defines the Strategy interface               |
-| `personalities.py` | Implements Formal and Informal personalities |
-| `requirements.txt` | Contains project dependencies                |
-| `.gitignore`       | Specifies files that should not be uploaded  |
-| `README.md`        | Project documentation                        |
+- Reduced coupling.
+- Easier extension of response handlers.
+- Improved maintainability.
+
+### 3.3 Strategy Pattern
+
+The Strategy Pattern allows the chatbot to dynamically
+change its conversational behaviour.
+
+Implemented in:
+
+- strategy.py
+- personalities.py
+
+Available strategies:
+
+- FormalStrategy
+- InformalStrategy
+
+Applications:
+
+- Personality-specific response generation.
+- Runtime personality switching.
+- Separation of conversational styles.
+
+Benefits:
+
+- Improved flexibility.
+- Easy addition of new personalities.
+- Reduced dependency between response generation
+  and the chatbot controller.
 
 ---
 
-## Technologies Used
-
-* **Python 3**
-* Object-Oriented Programming
-* Singleton Design Pattern
-* Factory Method Pattern
-* Strategy Design Pattern
-* File-based Logging
-
-The project is intentionally implemented using basic Python features without requiring external AI or Large Language Model APIs.
-
----
-
-## Installation and Usage
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/dheryagoyal/conversation-chatbot.git
-```
-
-### 2. Navigate to the project
-
-```bash
-cd conversation-chatbot
-```
-
-### 3. Run the chatbot
-
-```bash
-python main.py
-```
-
-The chatbot will start in the terminal and guide the user through the personality selection and conversation.
-
----
-
-## Example
-
-```text
-====================================
-       Conversational Chatbot
-====================================
-
-Choose your personality:
-
-1. Formal
-2. Informal
-
-Enter your choice: 1
-
-Formal personality selected.
-
-You: hello
-
-Bot: Good day. How may I assist you?
-
-You: how are you?
-
-Bot: I am doing well, thank you for asking.
-
-You: bye
-
-Bot: Goodbye. Have a pleasant day.
-```
-
----
-
-## Why Use Design Patterns?
-
-A simple chatbot can be implemented using only conditional statements. However, as the application grows, putting all the logic into one file can make the code difficult to maintain.
-
-Design patterns help separate different responsibilities.
-
-In this project:
-
-* **Singleton** manages shared resources.
-* **Factory Method** manages response object creation.
-* **Strategy** manages different chatbot personalities.
-* **Logger** records application activity.
-
-This separation makes the project easier to understand, maintain, test, and extend.
-
----
-
-## Future Improvements
-
-Possible future improvements include:
-
-* Adding more chatbot personalities.
-* Adding more response categories.
-* Adding conversation history.
-* Adding file-based persistent memory.
-* Adding a graphical user interface using Tkinter.
-* Adding Natural Language Processing.
-* Connecting the chatbot to an LLM API.
-* Adding unit tests.
-* Supporting multiple languages.
-
----
-
-## Conclusion
-
-This project demonstrates how multiple design patterns can be combined to build a simple but modular conversational chatbot.
-
-The **Singleton Pattern** provides centralized shared resources, the **Factory Method Pattern** manages the creation of response handlers, and the **Strategy Pattern** allows the chatbot's personality to be changed dynamically.
-
-Although the chatbot itself is intentionally simple, the architecture demonstrates how design patterns can improve code organization, maintainability, flexibility, and scalability in larger software applications.
-
----
-
-# Tone, Brand Voice and Formatting Skills
-
-This project includes two implementations of a reusable
-chatbot tone and formatting skill.
-
-## 1. Claude Agent Skill
-
-The Claude implementation defines reusable behavioural
-instructions for response generation, review and formatting.
-
-Location:
-
-    .claude/skills/chatbot-tone-formatting/
-
-Components:
-
-- SKILL.md
-- references/examples.md
-
-The skill can be packaged and uploaded to a compatible
-Claude environment or used with Claude Code.
-
-Explicit invocation:
-
-    /chatbot-tone-formatting
-
-The Claude skill is independent of the Python chatbot
-runtime.
-
-## 2. Rule-Based Skill
-
-The rule-based implementation executes directly inside
-the Python chatbot.
-
-It uses configuration-driven validation and supported
-automatic corrections.
-
-Components:
-
-    skill_engine.py
-    skills/chatbot-tone-formatting/rules.json
-    skills/chatbot-tone-formatting/RULE_BASED_SKILL.md
-
-Supported features:
-
-- Formal and informal personality rules.
-- Maximum 40 words for ordinary responses.
-- Maximum two sentences for ordinary responses.
-- Contraction detection and supported correction.
-- Unicode-aware emoji detection.
-- Slang detection and supported correction.
-- Structured response exceptions.
-- Conversation history preservation.
-- Configurable formatting.
-- Violation logging.
-- Validation before and after correction.
-
-Unresolved violations are reported rather than silently
-removing meaningful content.
-
-## 3. Installation
-
-Install the required Python dependencies:
-
-    py -m pip install -r requirements.txt
-
-Run the chatbot:
-
-    py main.py
-
-On systems without the Windows Python launcher,
-use python or python3 instead of py.
-
-## 4. Supported Commands
-
-- hello
-- hi
-- how are you
-- what is your name
-- help
-- bye
-- switch to formal
-- switch to informal
-- history
-- what did i say last
-
-Two consecutive unsupported inputs display the
-available options menu.
-
-Conversation history persists between executions.
-
-## 5. Rule-Based Skill Architecture
+## 4. System Architecture
+
+The application follows a modular architecture with
+separate responsibilities for presentation, response
+generation, validation, memory and logging.
 
     User Input
         |
         v
-    Strategy / Factory
+    CLI / Graphical Interface
         |
         v
+    Chatbot Controller
+        |
+        +--------------------------+
+        |                          |
+        v                          v
+    Strategy Pattern         Factory Method
+    Personality Responses    Response Handler
+        |                          |
+        +------------+-------------+
+                     |
+                     v
+            Generated Response
+                     |
+                     v
+          Tone and Formatting Skill
+                     |
+                     v
+          Validation and Correction
+                     |
+                     v
+             Final Bot Response
+                     |
+          +----------+----------+
+          |                     |
+          v                     v
+    Conversation Memory       Logger
+          |
+          v
+    Persistent JSON Storage
+
+The validated response is returned to the active
+command-line or graphical interface.
+
+History retrieval, personality switching and other
+recognized commands are handled directly by the
+chatbot controller.
+
+---
+
+## 5. Project Structure
+
+    design-pattern-chatbot/
+    |
+    |-- .claude/
+    |   |-- skills/
+    |       |-- chatbot-tone-formatting/
+    |           |-- SKILL.md
+    |           |-- references/
+    |               |-- examples.md
+    |
+    |-- skills/
+    |   |-- chatbot-tone-formatting/
+    |       |-- RULE_BASED_SKILL.md
+    |       |-- rules.json
+    |
+    |-- docs/
+    |   |-- COMPARISON.md
+    |   |-- RULE_BASED_TEST_RESULTS.md
+    |   |-- GUI_IMPLEMENTATION.md
+    |   |-- Additional project documentation
+    |
+    |-- tests/
+    |   |-- test_tone_skill.py
+    |   |-- test_chatbot_integration.py
+    |
+    |-- chatbot.py
+    |-- main.py
+    |-- gui.py
+    |-- factory.py
+    |-- singleton.py
+    |-- strategy.py
+    |-- personalities.py
+    |-- responses.py
+    |-- memory.py
+    |-- logger.py
+    |-- config.py
+    |-- skill_engine.py
+    |-- requirements.txt
+    |-- README.md
+    |-- .gitignore
+    |
+    |-- history.json    (Generated locally)
+    |-- chatbot.log     (Generated locally)
+
+---
+
+## 6. Module Responsibilities
+
+| Module | Responsibility |
+|---|---|
+| main.py | Command-line application entry point |
+| gui.py | Graphical desktop application |
+| chatbot.py | Main chatbot controller |
+| factory.py | Response handler creation |
+| singleton.py | Singleton pattern implementation |
+| strategy.py | Personality-specific strategies |
+| personalities.py | Personality-specific responses |
+| responses.py | Predefined response management |
+| memory.py | Persistent conversation memory |
+| logger.py | Centralized application logging |
+| config.py | Application configuration |
+| skill_engine.py | Tone and formatting validation |
+| rules.json | Configurable Skill rules |
+| history.json | Local conversation history |
+| chatbot.log | Local application logs |
+| requirements.txt | External Python dependencies |
+
+---
+
+## 7. Chatbot Personalities
+
+The chatbot supports two conversational personalities.
+
+### 7.1 Formal Personality
+
+The formal personality provides professional,
+polite and structured responses.
+
+Characteristics:
+
+- Professional vocabulary.
+- Respectful communication.
+- Complete sentences.
+- No informal slang.
+- No contractions.
+- No emojis.
+- Controlled response length.
+- Consistent formatting.
+
+Example:
+
+    User: hello
+    Bot: Hello. How may I assist you?
+
+    User: how are you
+    Bot: I am doing well. Thank you for asking.
+
+### 7.2 Informal Personality
+
+The informal personality provides friendly,
+casual and approachable responses.
+
+Characteristics:
+
+- Conversational language.
+- Friendly communication.
+- Contractions permitted.
+- Casual expressions permitted.
+- Maximum of one emoji in ordinary responses.
+- Controlled response length.
+- Consistent conversational style.
+
+Example:
+
+    User: hello
+    Bot: Hey! How can I help you?
+
+    User: how are you
+    Bot: I'm doing great! How about you?
+
+### 7.3 Runtime Personality Switching
+
+The chatbot supports changing its personality without
+restarting the application.
+
+Switch to formal:
+
+    switch to formal
+
+Switch to informal:
+
+    switch to informal
+
+The graphical interface also provides a personality
+selection dropdown.
+
+Personality changes made through typed commands are
+synchronized with the graphical interface.
+
+---
+
+## 8. Persistent Conversation Memory
+
+The chatbot maintains persistent conversation history
+using local JSON storage.
+
+Conversation history is managed by the
+ConversationMemory class.
+
+### Features
+
+- Storage of user messages.
+- Storage of chatbot responses.
+- Automatic history loading during startup.
+- Automatic history saving.
+- Retrieval of recent conversations.
+- Retrieval of the most recent user message.
+- Memory persistence across application restarts.
+
+### Storage Format
+
+Conversation history is stored in history.json.
+
+Example:
+
+    [
+        {
+            "user": "hello",
+            "bot": "Hello. How may I assist you?"
+        },
+        {
+            "user": "how are you",
+            "bot": "I am doing well. Thank you for asking."
+        }
+    ]
+
+### Available Memory Commands
+
+Retrieve recent conversation history:
+
+    history
+
+Retrieve the most recent stored user message:
+
+    what did i say last
+
+### Memory Management
+
+Administrative commands such as history retrieval,
+personality switching and application exit are excluded
+from ordinary conversation storage.
+
+The graphical Clear Screen button clears only the
+visible conversation area.
+
+It does not delete persistent conversation history.
+
+The current memory system provides history storage
+and retrieval. It does not perform semantic reasoning
+over previous conversations.
+
+---
+
+## 9. Gibberish and Invalid Input Detection
+
+The chatbot handles unsupported inputs using a
+consecutive invalid-input counter.
+
+### First Invalid Input
+
+The chatbot returns a fallback response.
+
+Example:
+
+    User: asdfghjkl
+    Bot: Sorry, I don't understand that yet.
+
+### Second Consecutive Invalid Input
+
+The chatbot returns a fallback response together
+with a structured menu of available options.
+
+Example:
+
+    User: qwertyxyz
+    Bot: Sorry, I don't understand that yet.
+
+    Available options:
+    - hello
+    - hi
+    - how are you
+    - what is your name
+    - help
+    - bye
+    - switch to formal
+    - switch to informal
+    - history
+    - what did i say last
+
+The invalid-input counter resets when a recognized
+interaction is processed.
+
+### Purpose
+
+- Improve usability.
+- Reduce repetitive fallback interactions.
+- Help users discover supported commands.
+- Guide conversations back to supported functionality.
+
+The current implementation detects unsupported inputs
+rather than performing linguistic gibberish classification.
+
+---
+
+## 10. Tone, Brand Voice and Formatting Skill
+
+The project includes a dedicated Skill designed to
+maintain consistent chatbot communication.
+
+The Skill defines rules governing:
+
+- Tone.
+- Brand voice.
+- Personality.
+- Response length.
+- Sentence count.
+- Vocabulary.
+- Slang.
+- Contractions.
+- Emoji usage.
+- Structured response formatting.
+- Fallback responses.
+- Help menus.
+- Conversation history presentation.
+
+The Skill is implemented using two approaches:
+
+1. Native Claude Skill.
+2. Independent Python rule-based Skill.
+
+---
+
+## 11. Native Claude Skill
+
+The native Claude Skill is located in:
+
+    .claude/skills/chatbot-tone-formatting/
+
+Main files:
+
+    SKILL.md
+    references/examples.md
+
+### Purpose
+
+The Claude Skill provides natural-language instructions
+for maintaining consistent chatbot responses.
+
+It defines:
+
+- Formal communication guidelines.
+- Informal communication guidelines.
+- Response length restrictions.
+- Emoji usage restrictions.
+- Formatting standards.
+- Examples of compliant responses.
+- Examples of non-compliant responses.
+- Response correction guidelines.
+
+### Advantages
+
+- Natural-language rule interpretation.
+- Flexible handling of response variations.
+- Context-aware interpretation when used with Claude.
+- Human-readable instructions.
+- Reusable Skill specification.
+
+### Limitations
+
+- Requires a compatible Claude environment.
+- Behaviour depends on the underlying language model.
+- Validation may not always be deterministic.
+- Usage limits may apply depending on the environment.
+
+The native Claude Skill was created and manually tested
+separately from the Python chatbot.
+
+The local rule-based chatbot does not directly invoke
+Claude or require a Claude API key.
+
+---
+
+## 12. Rule-Based Skill Implementation
+
+The Python rule-based Skill provides an independent,
+locally executable validation system.
+
+Implemented in:
+
+    skill_engine.py
+
+Configuration:
+
+    skills/chatbot-tone-formatting/rules.json
+
+Documentation:
+
+    skills/chatbot-tone-formatting/RULE_BASED_SKILL.md
+
+### Core Responsibilities
+
+- Validate generated chatbot responses.
+- Identify personality-specific violations.
+- Detect unsupported contractions.
+- Detect informal slang.
+- Count emojis.
+- Validate response length.
+- Validate sentence count.
+- Correct supported violations.
+- Format structured responses.
+- Log validation results.
+
+### Response Processing Pipeline
+
     Generated Response
-        |
-        v
-    Tone Formatting Skill <--- rules.json
-        |
-        v
-    Validation and Correction
-        |
-        v
-    Logging and Persistent Memory
-        |
-        v
-    Final Response
+            |
+            v
+    Identify Active Personality
+            |
+            v
+    Identify Response Category
+            |
+            v
+    Initial Validation
+            |
+            v
+    Detect Rule Violations
+            |
+            v
+    Apply Supported Corrections
+            |
+            v
+    Final Validation
+            |
+            v
+    Log Validation Results
+            |
+            v
+    Return Processed Response
 
-The existing design patterns remain responsible for
-their original functionality.
+### Advantages
 
-## 6. Automated Testing
+- Runs completely locally.
+- No external API requirement.
+- No language model requirement.
+- Deterministic validation rules.
+- Configurable behaviour.
+- Easy integration with the existing chatbot.
+- Automated testing support.
+- Low computational requirements.
 
-Run the complete test suite:
+---
+
+## 13. Tone and Consistency Rules
+
+The rule-based Skill applies different validation
+rules depending on the active personality.
+
+| Rule | Formal | Informal |
+|---|---|---|
+| Professional language | Required | Optional |
+| Friendly communication | Required | Required |
+| Informal slang | Restricted | Permitted |
+| Contractions | Restricted | Permitted |
+| Maximum emojis | 0 | 1 |
+| Maximum ordinary response words | 40 | 40 |
+| Maximum ordinary response sentences | 2 | 2 |
+| Structured formatting | Supported | Supported |
+| Automatic supported corrections | Enabled | Enabled |
+| Violation logging | Enabled | Enabled |
+
+The validation system distinguishes ordinary
+conversational responses from structured responses.
+
+Structured categories include:
+
+- Help menus.
+- Available command menus.
+- Conversation history.
+- Last-message retrieval.
+
+These categories receive appropriate formatting
+without being incorrectly restricted by ordinary
+response length rules.
+
+Legacy fallback responses may also receive specific
+validation exceptions to preserve existing behaviour.
+
+Response length and sentence count violations are
+detected and reported. The engine does not arbitrarily
+truncate responses when doing so could damage meaning.
+
+---
+
+## 14. Automatic Response Validation and Correction
+
+The Skill validates responses before they are
+returned to the user.
+
+### Example 1: Formal Slang Detection
+
+Original response:
+
+    Hey! I am gonna help you.
+
+Detected violations:
+
+- Informal greeting.
+- Informal vocabulary.
+
+Compliant alternative:
+
+    Hello! I am going to help you.
+
+### Example 2: Excessive Emoji Usage
+
+Original informal response:
+
+    Hey! 😊😊😊
+
+Detected violation:
+
+- Emoji count exceeds the informal personality limit.
+
+Corrected response:
+
+    Hey! 😊
+
+### Example 3: Formal Emoji Restriction
+
+Original response:
+
+    Hello! 😊
+
+Corrected response:
+
+    Hello!
+
+### Example 4: Structured Response Formatting
+
+History and help responses are formatted according
+to their respective categories instead of being
+treated as ordinary conversational responses.
+
+### Validation Results
+
+The Skill maintains information about:
+
+- Initial validation results.
+- Detected violations.
+- Applied corrections.
+- Final validation results.
+- Remaining unresolved violations.
+
+This information can be used for debugging,
+testing and future application improvements.
+
+---
+
+## 15. Emoji Handling
+
+The chatbot uses the Python emoji library to identify
+Unicode emojis in generated responses.
+
+Dependency:
+
+    emoji>=2.0,<3.0
+
+The library supports detection of Unicode emoji
+characters and emoji sequences.
+
+### Current Emoji Capabilities
+
+- Emoji detection.
+- Emoji counting.
+- Emoji removal.
+- Personality-specific emoji restrictions.
+- Correction of excessive emoji usage.
+- Validation of generated chatbot responses.
+
+### Formal Personality
+
+Emojis are not permitted in ordinary formal responses.
+
+### Informal Personality
+
+A maximum of one emoji is permitted in ordinary
+informal responses.
+
+### Current Limitations
+
+The existing emoji system focuses on formatting
+and personality compliance.
+
+It does not currently determine the emotional meaning
+of user emojis based on conversational context.
+
+Contextual emoji interpretation and response emoji
+appropriateness analysis are planned extensions.
+
+---
+
+## 16. Claude Skill vs Rule-Based Skill
+
+| Feature | Claude Skill | Rule-Based Skill |
+|---|---|---|
+| Implementation | Natural-language instructions | Python |
+| Language model required | Yes | No |
+| External API required for local chatbot | Not integrated | No |
+| Contextual interpretation | Model-dependent | Limited |
+| Deterministic rules | Limited | Yes |
+| Offline execution | Not provided here | Yes |
+| Automatic validation | Model-dependent | Yes |
+| Configurable rules | Yes | Yes |
+| Automated Python testing | Not integrated | Yes |
+| Current chatbot integration | Separate implementation | Integrated |
+| Computational requirements | Model-dependent | Low |
+
+Both implementations demonstrate different approaches
+to maintaining consistent chatbot communication.
+
+The native Claude Skill demonstrates instruction-based
+behaviour control.
+
+The rule-based Skill demonstrates deterministic,
+programmatic response validation.
+
+The current chatbot uses the rule-based Skill during
+normal application execution.
+
+Detailed comparison:
+
+    docs/COMPARISON.md
+
+---
+
+## 17. Graphical User Interface
+
+The chatbot includes a desktop graphical interface
+implemented using Python Tkinter.
+
+Main implementation:
+
+    gui.py
+
+### GUI Architecture
+
+    Graphical User Interface
+              |
+              v
+         Chatbot Class
+              |
+              v
+      Response Generation
+              |
+              v
+      Tone Formatting Skill
+              |
+              v
+        Validated Response
+              |
+              v
+        Graphical Display
+
+The graphical interface acts as a presentation layer.
+
+It does not replace the existing chatbot engine.
+
+Both the command-line interface and graphical interface
+use the same chatbot controller, personality strategies,
+memory system and rule-based Skill.
+
+### GUI Features
+
+- Dark-themed desktop interface.
+- Resizable application window.
+- Scrollable conversation display.
+- Colour-coded sender labels.
+- Formal and informal personality selection.
+- Dynamic personality switching.
+- Text input field.
+- Send button.
+- Enter key support.
+- Automatic scrolling.
+- History retrieval.
+- Help menu access.
+- Clear Screen functionality.
+- Exit functionality.
+- Basic exception handling.
+
+### GUI Controls
+
+| Control | Function |
+|---|---|
+| Personality dropdown | Switch chatbot personality |
+| Message input | Enter a user message |
+| Send | Submit the current message |
+| Enter key | Submit using the keyboard |
+| History | Retrieve recent conversations |
+| Help | Display chatbot help |
+| Clear Screen | Clear the visible conversation |
+| Exit | Close the application |
+
+Typing the bye command also closes the application
+after displaying the chatbot's farewell response.
+
+### GUI Design Decisions
+
+Tkinter was selected because it provides:
+
+- Lightweight desktop development.
+- Low computational requirements.
+- Minimal dependency requirements.
+- Straightforward Python integration.
+- Compatibility with the existing application.
+
+The graphical interface preserves the original
+command-line functionality.
+
+Detailed implementation documentation:
+
+    docs/GUI_IMPLEMENTATION.md
+
+---
+
+## 18. Application Logging
+
+The chatbot uses a centralized logging system
+implemented using the Singleton Pattern.
+
+Log file:
+
+    chatbot.log
+
+### Logged Information
+
+- User inputs.
+- Chatbot responses.
+- Detected Skill violations.
+- Applied Skill corrections.
+- Unresolved validation violations.
+
+### Purpose
+
+- Debugging.
+- Behaviour monitoring.
+- Validation analysis.
+- Development and testing.
+- Identification of inconsistent responses.
+
+The log file is generated locally and is excluded
+from version control.
+
+---
+
+## 19. Installation and Setup
+
+### Prerequisites
+
+- Python 3.
+- Git.
+- A terminal or command prompt.
+- Tkinter for graphical interface support.
+
+The project has been developed using Python 3.13.
+
+Visual Studio Code is recommended for development
+but is not required to run the application.
+
+### Step 1: Clone the Repository
+
+    git clone https://github.com/dheryagoyal/design-pattern-chatbot.git
+
+### Step 2: Navigate to the Project
+
+    cd design-pattern-chatbot
+
+### Step 3: Select the Main Development Branch
+
+    git checkout final-project
+
+### Step 4: Install Dependencies
+
+On Windows:
+
+    py -m pip install -r requirements.txt
+
+Alternatively:
+
+    python -m pip install -r requirements.txt
+
+### Step 5: Verify Tkinter
+
+On Windows:
+
+    py -m tkinter
+
+A small demonstration window should appear if
+Tkinter is installed correctly.
+
+Tkinter is included with many Python installations.
+Some operating systems may require separate
+installation of Tkinter support.
+
+---
+
+## 20. Running the Chatbot
+
+### Command-Line Interface
+
+On Windows:
+
+    py main.py
+
+Alternatively:
+
+    python main.py
+
+The chatbot displays a personality selection menu.
+
+    1. Formal
+    2. Informal
+
+Select a personality and start chatting.
+
+### Graphical User Interface
+
+On Windows:
+
+    py gui.py
+
+Alternatively:
+
+    python gui.py
+
+The graphical application opens with the formal
+personality selected by default.
+
+The personality can be changed using the dropdown
+or a supported text command.
+
+No API key is required to run either interface.
+
+---
+
+## 21. Supported Commands
+
+| Command | Description |
+|---|---|
+| hello | Greet the chatbot |
+| hi | Greet the chatbot |
+| how are you | Ask about the chatbot |
+| what is your name | Retrieve chatbot identity |
+| help | Display help |
+| history | Retrieve recent conversation history |
+| what did i say last | Retrieve the last stored user message |
+| switch to formal | Activate formal personality |
+| switch to informal | Activate informal personality |
+| bye | End the conversation |
+
+Commands are processed without case sensitivity.
+
+Leading and trailing whitespace is removed before
+command processing.
+
+Unsupported inputs receive a fallback response.
+
+---
+
+## 22. Example Conversation
+
+### Formal Conversation
+
+    User: hello
+    Bot: Hello. How may I assist you?
+
+    User: how are you
+    Bot: I am doing well. Thank you for asking.
+
+    User: what is your name
+    Bot: I am a chatbot designed using software design patterns.
+
+### Personality Switching
+
+    User: switch to informal
+    Bot: Switched to informal personality.
+
+    User: hello
+    Bot: Hey! How can I help you?
+
+    User: how are you
+    Bot: I'm doing great! How about you?
+
+### Memory Retrieval
+
+    User: what did i say last
+    Bot: Displays the most recent stored user message.
+
+    User: history
+    Bot: Displays recent stored conversation history.
+
+### Invalid Input Handling
+
+    User: xyzabc
+    Bot: Sorry, I don't understand that yet.
+
+    User: qwertyxyz
+    Bot: Displays the fallback response and available options.
+
+### Ending the Conversation
+
+    User: bye
+    Bot: Bye! Have an awesome day!
+
+---
+
+## 23. Automated Testing
+
+The project includes automated unit and integration
+tests using Python's unittest framework.
+
+Test directory:
+
+    tests/
+
+### Unit Tests
+
+File:
+
+    tests/test_tone_skill.py
+
+Coverage includes:
+
+- Formal response validation.
+- Informal response validation.
+- Slang detection.
+- Contraction detection.
+- Emoji counting.
+- Emoji restrictions.
+- Response length validation.
+- Sentence count validation.
+- Automatic supported corrections.
+- Structured response formatting.
+- Validation result handling.
+
+### Integration Tests
+
+File:
+
+    tests/test_chatbot_integration.py
+
+Coverage includes:
+
+- Chatbot response generation.
+- Personality switching.
+- Skill integration.
+- Conversation memory.
+- History retrieval.
+- Last-message retrieval.
+- Invalid-input handling.
+- Help menu behaviour.
+- Response consistency.
+
+### Running All Tests
+
+On Windows:
 
     py -m unittest discover -s tests -v
 
-Test files:
+Alternatively:
 
-    tests/test_tone_skill.py
-    tests/test_chatbot_integration.py
+    python -m unittest discover -s tests -v
 
-The tests cover measurable formatting constraints,
-boundary conditions, supported corrections, personality
-switching, history preservation, invalid-input handling
-and compatibility with existing response templates.
+### Running Skill Tests Separately
 
-## 7. Documentation
+    py -m unittest discover -s tests -p "test_tone_skill.py" -v
 
-- [Skill Research](docs/SKILL_RESEARCH.md)
-- [Implementation Plan](docs/IMPLEMENTATION_PLAN.md)
-- [Skill Specification](docs/SKILL_SPECIFICATION.md)
-- [Test Plan](docs/TEST_PLAN.md)
-- [Claude Test Results](docs/TEST_RESULTS.md)
-- [Implementation Comparison](docs/COMPARISON.md)
-- [Claude Skill](.claude/skills/chatbot-tone-formatting/SKILL.md)
-- [Rule-Based Skill](skills/chatbot-tone-formatting/RULE_BASED_SKILL.md)
+### Running Integration Tests Separately
 
-## 8. Limitations
+    py -m unittest discover -s tests -p "test_chatbot_integration.py" -v
 
-The Claude implementation is model-dependent and may
-produce different outputs across executions.
+Detailed rule-based testing documentation:
 
-The rule-based implementation cannot fully understand
-subjective tone or semantic meaning.
+    docs/RULE_BASED_TEST_RESULTS.md
 
-Sentence counting and dictionary-based language
-detection have known limitations.
+---
 
-The rule-based skill does not require Claude,
-an AI subscription or an external API.
+## 24. Manual GUI Testing
 
-## 9. Future Improvements
+The graphical interface can be manually tested using
+the following checklist.
 
-- Multiple reusable skills.
-- Configurable skill execution pipelines.
-- Improved sentence detection.
-- Expanded contraction and slang dictionaries.
-- Additional personalities.
-- Multilingual support.
-- Hybrid AI generation and deterministic validation.
+- [ ] Application launches successfully.
+- [ ] Formal personality is selected by default.
+- [ ] User messages are displayed correctly.
+- [ ] Chatbot responses are displayed correctly.
+- [ ] Send button works.
+- [ ] Enter key submits messages.
+- [ ] Formal personality switching works.
+- [ ] Informal personality switching works.
+- [ ] Typed personality commands update the dropdown.
+- [ ] Conversation history is retrieved correctly.
+- [ ] Help button works.
+- [ ] Consecutive invalid inputs display available options.
+- [ ] Clear Screen clears the visible conversation.
+- [ ] Persistent memory survives application restarts.
+- [ ] Conversation area scrolls automatically.
+- [ ] Exit button closes the application.
+- [ ] The bye command closes the application.
+
+The graphical interface has been launched successfully.
+
+Individual controls should be verified using the
+checklist before final release.
+
+---
+
+## 25. Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Core application development |
+| Tkinter | Graphical user interface |
+| JSON | Persistent memory and Skill configuration |
+| Python emoji library | Unicode emoji detection |
+| Regular expressions | Rule-based text validation |
+| unittest | Automated testing |
+| Markdown | Project documentation |
+| Claude Skills | Natural-language Skill specification |
+| Git | Version control |
+| GitHub | Repository hosting and collaboration |
+| Visual Studio Code | Development environment |
+
+---
+
+## 26. Privacy and Local Storage
+
+The current chatbot operates locally.
+
+It does not require:
+
+- An OpenAI API key.
+- A Claude API key.
+- A cloud database.
+- A paid language model.
+- An internet connection during normal execution
+  after installation.
+
+Conversation history is stored locally in history.json.
+
+Application logs are stored locally in chatbot.log.
+
+These files are excluded from Git version control
+through the .gitignore configuration.
+
+Other generated files such as Python bytecode and
+cache directories are also excluded.
+
+Local conversation history and logs are stored as
+ordinary files and are not encrypted.
+
+Users should avoid entering sensitive information
+into the chatbot.
+
+---
+
+## 27. Development Workflow
+
+The project uses Git branches to separate major
+development features.
+
+| Branch | Purpose |
+|---|---|
+| main | Original repository branch |
+| singleton | Singleton Pattern implementation |
+| chatbot-improvements | Chatbot functionality improvements |
+| final-project | Integrated project development |
+| skill-implementation | Claude and rule-based Skills |
+| gui-implementation | Graphical interface development |
+
+Major features are developed in separate branches,
+tested and integrated through GitHub pull requests.
+
+This workflow helps maintain:
+
+- Organized development.
+- Feature isolation.
+- Easier debugging.
+- Clear commit history.
+- Improved collaboration.
+- Reduced integration risks.
+
+---
+
+## 28. Current Project Status
+
+| Feature | Status |
+|---|---|
+| Singleton Pattern | Implemented |
+| Factory Method Pattern | Implemented |
+| Strategy Pattern | Implemented |
+| Formal personality | Implemented |
+| Informal personality | Implemented |
+| Runtime personality switching | Implemented |
+| Persistent conversation memory | Implemented |
+| Conversation history retrieval | Implemented |
+| Last-message retrieval | Implemented |
+| Invalid-input detection | Implemented |
+| Consecutive invalid-input handling | Implemented |
+| Centralized logging | Implemented |
+| Native Claude Skill | Implemented separately |
+| Rule-based Skill | Implemented and integrated |
+| Tone consistency | Implemented |
+| Brand voice consistency | Implemented |
+| Response formatting | Implemented |
+| Response length validation | Implemented |
+| Slang detection | Implemented |
+| Contraction detection | Implemented |
+| Emoji detection and counting | Implemented |
+| Personality-specific emoji validation | Implemented |
+| Automatic supported corrections | Implemented |
+| Structured response formatting | Implemented |
+| Automated unit tests | Implemented |
+| Automated integration tests | Implemented |
+| Graphical user interface | Implemented |
+| GUI regression testing | In progress |
+| Contextual sentiment analysis | Planned |
+| Contextual user emoji interpretation | Planned |
+| Response emoji appropriateness | Planned |
+| Sentiment-aware response generation | Planned |
+| GUI sentiment display | Planned |
+
+---
+
+## 29. Upcoming Feature: Contextual Sentiment Analysis
+
+The next development phase will introduce a
+contextual sentiment analysis system.
+
+The objective is to improve the chatbot's ability
+to recognize emotional signals and select appropriate
+responses while maintaining personality consistency.
+
+### Planned Text Sentiment Analysis
+
+The system will analyze user messages to identify
+sentiment categories such as:
+
+- Positive.
+- Negative.
+- Neutral.
+- Mixed or uncertain sentiment.
+
+A lightweight sentiment analysis library and
+custom contextual rules are planned.
+
+### Planned Contextual Emoji Analysis
+
+The system will interpret user emojis together
+with their surrounding text.
+
+The same emoji may communicate different emotions
+depending on the context.
+
+Example 1:
+
+    User: I passed my exams 😭
+    Possible interpretation: Happiness or relief.
+
+Example 2:
+
+    User: I failed my exams 😭
+    Possible interpretation: Sadness or disappointment.
+
+Example 3:
+
+    User: That joke was hilarious 💀
+    Possible interpretation: Amusement.
+
+Example 4:
+
+    User: Great, another assignment 🙃
+    Possible interpretation: Frustration or sarcasm.
+
+These interpretations will be treated as contextual
+estimates rather than guaranteed emotional states.
+
+### Planned Response Emoji Appropriateness
+
+The system will determine whether using an emoji
+in the chatbot's response is appropriate.
+
+The decision will consider:
+
+- User message sentiment.
+- Contextual meaning of user emojis.
+- Conversation seriousness.
+- Active chatbot personality.
+- Existing tone and formatting rules.
+- Emotional appropriateness of the response.
+
+Example:
+
+    User: I passed my exams!
+    Informal Bot: That's awesome! Congratulations! 🎉
+
+    User: I passed my exams!
+    Formal Bot: Congratulations on your achievement.
+
+    User: I am having a really difficult day.
+    Informal Bot: I'm sorry you're having a tough day.
+
+The chatbot will not automatically mirror every
+emoji used by the user.
+
+### Planned Sentiment Architecture
+
+    User Message
+         |
+         v
+    Text Sentiment Analysis
+         |
+         v
+    Contextual Emoji Analysis
+         |
+         v
+    Combined Sentiment Decision
+         |
+         v
+    Sentiment-Aware Response Selection
+         |
+         v
+    Response Emoji Appropriateness
+         |
+         v
+    Tone and Formatting Skill
+         |
+         v
+    Final Chatbot Response
+
+The existing tone and formatting Skill will remain
+responsible for final personality compliance.
+
+The planned sentiment system will extend the current
+rule-based chatbot rather than replace it with a
+large language model.
+
+---
+
+## 30. Current Limitations
+
+- The chatbot primarily uses predefined responses.
+- It does not generate unrestricted natural-language
+  answers using a large language model.
+- Unsupported questions receive fallback responses.
+- Persistent memory supports storage and retrieval,
+  not semantic conversation understanding.
+- The rule-based Skill has limited contextual
+  understanding.
+- Slang and contraction detection depend on
+  configured rules.
+- Sentence counting is heuristic.
+- Not every detected violation can be automatically
+  corrected without changing response meaning.
+- Current emoji validation focuses on formatting,
+  not emotional interpretation.
+- Emoji rendering in the GUI depends on system
+  font support.
+- GUI interaction testing is currently manual.
+- Contextual sentiment analysis is not yet integrated.
+
+---
+
+## 31. Project Objectives
+
+The project demonstrates the practical application of:
+
+- Object-oriented programming.
+- Software design patterns.
+- Modular application architecture.
+- Separation of concerns.
+- Persistent data storage.
+- Personality-based response generation.
+- Rule-based conversational systems.
+- Tone and brand voice consistency.
+- Skill-based behaviour control.
+- Response validation and correction.
+- Unicode emoji processing.
+- Graphical interface development.
+- Automated software testing.
+- Git-based development workflows.
+- Technical documentation.
+
+The overall objective is to build a maintainable
+and extensible chatbot while exploring different
+approaches to conversational behaviour management.
+
+---
+
+## 32. Repository
+
+GitHub repository:
+
+https://github.com/dheryagoyal/design-pattern-chatbot
+
+Integrated development branch:
+
+    final-project
+
+---
+
+## 33. Conclusion
+
+The Design Pattern Chatbot combines traditional
+software engineering principles with modern
+conversational behaviour management techniques.
+
+The project demonstrates how design patterns,
+persistent memory, personality strategies,
+skill-based validation and graphical interfaces
+can be integrated into a single modular application.
+
+The architecture provides a foundation for future
+extensions, including contextual sentiment analysis
+and emotionally appropriate emoji selection.
+
+The application remains lightweight, locally
+executable and independent of external language
+model APIs.
